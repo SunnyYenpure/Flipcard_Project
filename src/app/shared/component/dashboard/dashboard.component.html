@@ -1,0 +1,77 @@
+<div class="container-fluid px-4 mt-4">
+  <div class="row g-3">
+    <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let product of products">
+
+      <div class="fk-card">
+
+        <!-- Image -->
+        <div class="fk-img-wrapper">
+
+          <!-- Wishlist -->
+          <div
+            class="wishlist-icon"
+            (click)="toggleWishlist(product); $event.stopPropagation()"
+            [class.active]="product.isWishlisted"
+          >
+            ♥
+          </div>
+
+          <img
+            [src]="product.image_url"
+            [alt]="product.title"
+            class="fk-img"
+          />
+        </div>
+
+        <!-- Body -->
+        <div class="fk-body">
+
+          <div class="fk-title" title="{{ product.title }}">
+            {{ product.title }}
+          </div>
+
+          <div class="fk-brand">
+            {{ product.brand }}
+          </div>
+
+          <div class="fk-rating">
+            <span class="rating-badge">
+              {{ product.rating }} ★
+            </span>
+            <span class="review-count">
+              ({{ product.reviews_count }})
+            </span>
+          </div>
+
+          <div class="fk-price">
+            <span class="final">
+              {{ product.final_price | currency: product.currency }}
+            </span>
+            <span class="initial">
+              {{ product.initial_price | currency: product.currency }}
+            </span>
+            <span class="discount">
+              {{ product.discount }} off
+            </span>
+          </div>
+
+          <div
+            class="fk-stock"
+            [class.in]="product.is_available"
+            [class.out]="!product.is_available"
+          >
+            {{ product.is_available ? 'In Stock' : 'Out of Stock' }}
+          </div>
+
+          <button
+            class="fk-btn"
+            [disabled]="!product.is_available"
+          >
+            ADD TO CART
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

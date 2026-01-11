@@ -1,0 +1,145 @@
+.fk-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.fk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Image */
+.fk-img-wrapper {
+  position: relative;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.fk-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Wishlist */
+.wishlist-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #b0b0b0;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.wishlist-icon.active {
+  color: #e53935;
+}
+
+.wishlist-icon:hover {
+  transform: scale(1.1);
+}
+
+/* Body */
+.fk-body {
+  padding: 12px;
+}
+
+.fk-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212121;
+  line-height: 1.3;
+  height: 38px;
+  overflow: hidden;
+}
+
+.fk-brand {
+  font-size: 12px;
+  color: #878787;
+  margin: 4px 0;
+}
+
+.fk-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.rating-badge {
+  background: #388e3c;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.review-count {
+  font-size: 12px;
+  color: #878787;
+}
+
+.fk-price {
+  margin: 8px 0;
+}
+
+.fk-price .final {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.fk-price .initial {
+  font-size: 13px;
+  text-decoration: line-through;
+  color: #878787;
+  margin-left: 6px;
+}
+
+.fk-price .discount {
+  font-size: 13px;
+  color: #388e3c;
+  margin-left: 6px;
+}
+
+.fk-stock {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.fk-stock.in {
+  color: #388e3c;
+}
+
+.fk-stock.out {
+  color: #d32f2f;
+}
+
+.fk-btn {
+  width: 100%;
+  background: #2874f0;
+  border: none;
+  color: #fff;
+  padding: 8px 0;
+  font-size: 14px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.fk-btn:disabled {
+  background: #ccc;
+}
