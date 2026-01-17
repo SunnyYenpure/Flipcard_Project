@@ -1,0 +1,114 @@
+.parent{
+    position:fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100%;
+    background:linear-gradient(135deg,#fc5c7d,#6a82fb)
+
+}
+
+
+.card{
+    width: 400px;
+   
+    // border-radius: 10%;
+    
+position: absolute;
+transform: translate(-50%,-50%);
+left: 50%;
+top:50%;
+}
+
+.signup-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f3f6;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.signup-card h4 {
+  font-weight: 600;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+
+/* Signup wrapper - NO full height */
+.signup-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compact signup card */
+.signup-card {
+  width: 380px;
+  background: #fff;
+  padding: 20px 22px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+}
+
+/* Title */
+.signup-card h4 {
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* Reduce spacing */
+.signup-card .form-group {
+  margin-bottom: 10px;
+}
+
+.signup-card label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Inputs */
+.signup-card .form-control {
+  height: 38px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+/* Button */
+.signup-card button {
+  height: 40px;
+  font-size: 14px;
+}
+
+/* Login text */
+.signup-card p {
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+.info{
+    background-color: grey;
+    color: black;
+    position: absolute;
+    right: 20px;
+    height: 37px;
+    top: 126px;
+    border-radius: 0px 4px 4px 0;
+    z-index: 10;
+}
+
+.parent2{
+    position: relative;
+}

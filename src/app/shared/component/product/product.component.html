@@ -1,0 +1,85 @@
+<div class="container mt-4" *ngIf="product">
+  <div class="row product-card">
+
+    <!-- IMAGE SECTION -->
+    <div class="col-md-5 d-flex">
+      <!-- LEFT: Vertical Thumbnails (Desktop Only) -->
+      <div class="thumbs-vertical d-none d-md-flex flex-column me-2">
+        <img
+          *ngFor="let img of product.images"
+          [src]="img"
+          class="thumb-img"
+          [class.active]="img === selectedImage"
+          (click)="changeImage(img)"
+          alt="thumb"
+        />
+      </div>
+
+      <!-- MAIN IMAGE + WISHLIST -->
+      <div class="image-box position-relative flex-grow-1">
+        <button 
+          type="button" 
+          class="wishlist-btn" 
+          (click)="toggleWishlist(product)" 
+          [class.active]="isInWishlist(product)">
+          <mat-icon>favorite</mat-icon>
+        </button>
+
+        <img
+          [src]="selectedImage"
+          class="img-fluid product-img"
+          alt="product"
+        />
+
+        <!-- MOBILE: bottom thumbnails -->
+        <div class="thumbs-row d-md-none mt-2">
+          <img
+            *ngFor="let img of product.images"
+            [src]="img"
+            class="thumb-img"
+            [class.active]="img === selectedImage"
+            (click)="changeImage(img)"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILS SECTION -->
+    <div class="col-md-7 product-details">
+      <h3 class="title">{{ product.title }}</h3>
+
+      <div class="price mb-3">
+        <span class="final">{{ product.final_price | currency:'INR' }}</span>
+        <span class="initial">{{ product.initial_price | currency:'INR' }}</span>
+        <span class="badge discount">{{ product.discount }} off</span>
+      </div>
+
+      <p class="brand"><span class="bText">Brand:</span> {{ product.brand }}</p>
+      <p class="brand"><span class="bText">Categories:</span> {{ product.categories }}</p>
+      <p class="brand"><span class="bText">Seller:</span> {{ product.seller_name }}</p>
+      <p class="brand"><span class="bText">Dimensions:</span> {{ product.product_dimensions}}</p>
+      <p class="brand"><span class="bText">Weight:</span> {{ product.item_weight}}</p>
+      <p class="brand"><span class="bText">Manufacturer:</span> {{ product.variations[0].asin }}</p>
+
+      <div class="rating mb-2">
+        <span class="badge01"> ⭐ {{ product.rating }}</span>
+        <span class="text-muted ml-4">({{ product.reviews_count }} reviews)</span>
+      </div>
+
+      <p class="description">{{ product.description.slice(0,1500)}}</p>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons mt-4">
+        <button class="btn btn-add-to-cart" 
+                [disabled]="!product.is_available" 
+                (click)="addToCart()">
+          Add to Cart
+        </button>
+        <button class="btn btn-buy-now ms-3" [disabled]="!product.is_available">
+          Buy Now
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

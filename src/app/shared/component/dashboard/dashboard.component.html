@@ -1,8 +1,40 @@
+
+
+<!-- Banner Carousel -->
+ <!-- <div *ngIf="products?.length > 0">
+<owl-carousel-o [options]="bannerCarouselOptions">
+    <ng-container *ngFor="let product of products">
+      <ng-template carouselSlide>
+        <a [routerLink]="[product._id]">
+          <img [src]="product?.image_url" [alt]="product?.title" class="banner-img" />
+        </a>
+      </ng-template>
+    </ng-container>
+  </owl-carousel-o>
+</div>
+
+
+<ng-template #loading>
+  <div style="height:400px; background:#f0f0f0; display:flex; align-items:center; justify-content:center;">
+    Loading banners...
+  </div>
+</ng-template>  -->
+
+
+
+
 <div class="container-fluid px-4 mt-4">
   <div class="row g-3">
-    <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let product of products">
-
-      <div class="fk-card">
+    <div
+      class="col-xl-3 col-lg-4 col-md-6"
+      *ngFor="let product of products"
+    >
+    
+      <!-- CARD -->
+      <div
+        class="fk-card"
+        [routerLink]="[product._id]"
+      >
 
         <!-- Image -->
         <div class="fk-img-wrapper">
@@ -13,7 +45,12 @@
             (click)="toggleWishlist(product); $event.stopPropagation()"
             [class.active]="product.isWishlisted"
           >
-            ♥
+            <button
+              mat-icon-button
+              aria-label="wishlist"
+            >
+              <mat-icon>favorite</mat-icon>
+            </button>
           </div>
 
           <img
@@ -45,13 +82,13 @@
 
           <div class="fk-price">
             <span class="final">
-              {{ product.final_price | currency: product.currency }}
+              {{ product.final_price | currency:'INR':'symbol':'1.0-0' }}
             </span>
             <span class="initial">
-              {{ product.initial_price | currency: product.currency }}
+              {{ product.initial_price | currency:'INR':'symbol':'1.0-0' }}
             </span>
             <span class="discount">
-              {{ product.discount }} off
+              {{ product.discount }}% off
             </span>
           </div>
 
@@ -63,9 +100,12 @@
             {{ product.is_available ? 'In Stock' : 'Out of Stock' }}
           </div>
 
+          <!-- ADD TO CART (click pe navigation nahi hoga) -->
           <button
             class="fk-btn"
             [disabled]="!product.is_available"
+            (click)="$event.stopPropagation()"
+            routerLink="/card"
           >
             ADD TO CART
           </button>
@@ -75,3 +115,6 @@
     </div>
   </div>
 </div>
+
+
+

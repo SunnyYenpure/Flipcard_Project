@@ -26,7 +26,17 @@ export interface Iproducts {
   item_weight: string;
   product_dimensions: string;
 
-  variations: {
+  // variations: {
+  //   asin: string;
+  //   color: string;
+  //   name: string;
+  //   size: string;
+  //   price: number;
+  //   currency: string;
+  //   image: string;
+  //   unit_price: number | null;
+  // }[];
+variations: {
     asin: string;
     color: string;
     name: string;
@@ -36,7 +46,6 @@ export interface Iproducts {
     image: string;
     unit_price: number | null;
   }[];
-
   buybox_prices: {
     discount: string;
     final_price: number;
